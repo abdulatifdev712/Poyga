@@ -221,7 +221,8 @@ function garage(msg){const q=$('grid');q.innerHTML='';title(typeof msg==='string
     b.onclick=()=>{if(!has){if(bank.k<c.price)return garage('Koin yetmaydi');bank.k-=c.price;bank.own.push(i)}bank.sel=i;save();garage()};q.append(b)})}
 $('gr').onclick=garage;$('ch').onclick=menu;
 function cheer(){$('win').hidden=false;setTimeout(()=>$('win').hidden=true,2500)}
-function menu(){$('win').hidden=true;title('120 ta chellenj');$('cl').hidden=true;on=false;gas=back=false;$('menu').hidden=false;$('grid').innerHTML='';
+let wantRot=false;
+function menu(){$('st').classList.remove('rot');$('win').hidden=true;title('120 ta chellenj');$('cl').hidden=true;on=false;gas=back=false;$('menu').hidden=false;$('grid').innerHTML='';
   for(let n=0;n<120;n++){const b=document.createElement('button');const lock=n>0&&!done.includes(n-1)&&!done.includes(n);b.disabled=lock;b.innerHTML=(n+1)+'<br>'+(lock?'🔒 Qulf':names[n%12]);if(done.includes(n))b.className='ok';b.onclick=()=>setup(n);$('grid').append(b)}}
 function setup(n){$('st').classList.remove('over');
   lv=n;type=n%12;const k=Math.min(n/12|0,9);paused=false;hold=0;$('pz').textContent='⏸ Pauza';
@@ -240,7 +241,7 @@ function setup(n){$('st').classList.remove('over');
   if(type===10){G=450+k*40;gap=1e9;T=Math.round(G/10)+20;task=`${G} metr. Qizil chiroqda to‘xtab turing.`}
   if(type===11){G=400+k*40;gap=70-k*2;need=G/28+6-k*.3;T=Math.round(G/10)+10;task=`Gazni jami ${need.toFixed(0)} soniyadan ko‘p bosmay ${G} metrga yeting.`}
   $('win').hidden=true;time=T;$('menu').hidden=true;btn.hidden=false;btn.textContent='START';
-  info.textContent=(n+1)+'-chellenj: '+task;draw();
+  info.textContent=(n+1)+'-chellenj: '+task;if(wantRot)$('st').classList.add('rot');fit();
 }
 function hud(){
   const k=Math.round(Math.abs(v)*5);
@@ -308,7 +309,7 @@ addEventListener('pointermove',e=>{if(e.pointerId===pid)turn(e)});
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);addEventListener('blur',()=>{pid=null;key=0});
 function pedal(id,set){const e=$(id),up=()=>{set(false);e.classList.remove('on')};e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);set(true);e.classList.add('on')};e.onpointerup=e.onpointercancel=e.onlostpointercapture=up;e.oncontextmenu=ev=>ev.preventDefault()}
 pedal('bk',x=>back=x);pedal('gas',x=>gas=x);
-$('ro').onclick=()=>{$('st').classList.toggle('rot');fit()};
+$('ro').onclick=()=>{wantRot=!wantRot;$('st').classList[wantRot?'add':'remove']('rot');fit()};
 onkeydown=e=>{if(e.key==='ArrowUp')gas=true;if(e.key==='ArrowDown')back=true;if(e.key==='ArrowLeft')key=-1;if(e.key==='ArrowRight')key=1};
 onkeyup=e=>{if(e.key==='ArrowUp')gas=false;if(e.key==='ArrowDown')back=false;if(e.key.startsWith('Arrow'))key=0};
 fit();menu();
