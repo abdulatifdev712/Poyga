@@ -224,5 +224,6 @@ onkeydown=e=>{if(e.key==='ArrowUp')gas=true;if(e.key==='ArrowDown')back=true;if(
 onkeyup=e=>{if(e.key==='ArrowUp')gas=false;if(e.key==='ArrowDown')back=false;if(e.key.startsWith('Arrow'))key=0};
 fit();menu();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
