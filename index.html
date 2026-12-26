@@ -181,7 +181,7 @@ function end(m,win){on=false;back=gas=false;info.textContent=m;passed=win;dk=0;i
 function loop(now){
   if(!on)return;
   const dt=Math.min((now-last)/1000,.05);last=now;
-  if(cd>0){cd-=dt;draw();info.textContent=Math.ceil(cd)||'Ketdik!';requestAnimationFrame(loop);return}
+  if(cd>0){cd-=dt;draw();info.textContent='Tayyorlaning!';const n=Math.ceil(cd);if(n>0){g.textAlign='center';g.textBaseline='middle';g.font='900 170px system-ui';g.lineWidth=12;g.strokeStyle='#111';g.fillStyle='#ffd000';g.strokeText(n,W0/2,180);g.fillText(n,W0/2,180);g.textBaseline='alphabetic'}requestAnimationFrame(loop);return}
   time-=dt;
   const max=back?(v>1?0:-7):gas?CARS[bank.sel].top:0,old=dist;
   v+=(max-v)*Math.min(dt*(back?3.5:gas?.9:.7),1);if(!gas&&!back&&Math.abs(v)<.8)v=0;
