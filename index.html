@@ -151,6 +151,7 @@ function draw(){
     g.fillStyle=`hsl(122 42% ${46-t*14}%)`;g.fillRect(0,y,W0,2.5);
     g.fillStyle=alt?'#e33':'#fff';g.fillRect(x-h*1.12,y,h*2.24,2);
     g.fillStyle='#52555b';g.fillRect(x-h,y,h*2,2);
+    for(let i=0;i<7;i++){const n=Math.sin((Math.floor(z*6)*12.9898+i*78.233))*43758.5453,r=n-Math.floor(n);g.fillStyle=i%2?'#fff1':'#0003';g.fillRect(x-h+r*h*2,y,Math.max(1,t*5),2)}
     g.fillStyle='#0002';g.fillRect(x-h*.72,y,h*.18,2);g.fillRect(x+h*.54,y,h*.18,2);
     for(const e of [-1.17,1.17]){g.fillStyle='#d5dae0';g.fillRect(x+h*e-t*3,y-t*24,t*6,2.5);g.fillStyle='#8b929b';g.fillRect(x+h*e-t*3,y-t*18,t*6,2.5);if(z%5<1.2)g.fillRect(x+h*e-t*2,y-t*24,t*4,t*24)}
     g.fillStyle='#fff';g.fillRect(x-h*.96,y,h*.025,2);g.fillRect(x+h*.935,y,h*.025,2);
@@ -222,7 +223,11 @@ function garage(msg){const q=$('grid');q.innerHTML='';title(typeof msg==='string
 $('gr').onclick=garage;$('ch').onclick=menu;
 function cheer(){$('win').hidden=false;setTimeout(()=>$('win').hidden=true,2500)}
 let wantRot=false;
-function menu(){$('st').classList.remove('rot');$('win').hidden=true;title('120 ta chellenj');$('cl').hidden=true;on=false;gas=back=false;$('menu').hidden=false;$('grid').innerHTML='';
+let ac,eng,flt,vol;
+function audio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();eng=ac.createOscillator();eng.type='sawtooth';flt=ac.createBiquadFilter();flt.type='lowpass';vol=ac.createGain();vol.gain.value=0;eng.connect(flt);flt.connect(vol);vol.connect(ac.destination);eng.start()}ac.resume()}catch(e){ac=null}}
+function rev(on){if(!ac)return;const sp=Math.abs(v),gear=sp%9;eng.frequency.setTargetAtTime(42+gear*9+sp*1.6,ac.currentTime,.06);flt.frequency.setTargetAtTime(gas?900:350,ac.currentTime,.1);vol.gain.setTargetAtTime(on?(gas?.09:.045):0,ac.currentTime,.05)}
+function tone(f,d,at=0,type='square',g0=.12){if(!ac)return;const o=ac.createOscillator(),q=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;q.gain.setValueAtTime(g0,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q);q.connect(ac.destination);o.start(t);o.stop(t+d)}
+function menu(){rev(false);$('st').classList.remove('rot');$('win').hidden=true;title('120 ta chellenj');$('cl').hidden=true;on=false;gas=back=false;$('menu').hidden=false;$('grid').innerHTML='';
   for(let n=0;n<120;n++){const b=document.createElement('button');const lock=n>0&&!done.includes(n-1)&&!done.includes(n);b.disabled=lock;b.innerHTML=(n+1)+'<br>'+(lock?'🔒 Qulf':names[n%12]);if(done.includes(n))b.className='ok';b.onclick=()=>setup(n);$('grid').append(b)}}
 function setup(n){$('st').classList.remove('over');
   lv=n;type=n%12;const k=Math.min(n/12|0,9);paused=false;hold=0;$('pz').textContent='⏸ Pauza';
@@ -248,14 +253,14 @@ function hud(){
   info.innerHTML='Vaqt: '+Math.max(time,0).toFixed(1)+' s | '+CN+bank.k+(dk?' DRIFT! ':' | ')+(type===3?'Tanga: '+got+' / '+need:type===2?'Parkingacha: '+Math.round(P-dist)+' m':Math.min(dist,G).toFixed(0)+' / '+G+' m')+(type===1?' | Limit '+lim:'');
   $('km').textContent=k;$('nd').setAttribute('transform','rotate('+(-135+Math.min(k,200)*1.35)+')');
 }
-function end(m,win){$('st').classList.add('over');on=false;back=gas=false;info.textContent=m;passed=win;dk=0;if(win){const r=50;cheer();bank.k+=r;save();info.innerHTML+=' +'+r+' '+CN}
+function end(m,win){rev(false);if(win)[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.12,'triangle',.2));else{tone(90,.6,0,'sawtooth',.3);tone(57,.8,.05,'square',.25)}$('st').classList.add('over');on=false;back=gas=false;info.textContent=m;passed=win;dk=0;if(win){const r=50;cheer();bank.k+=r;save();info.innerHTML+=' +'+r+' '+CN}
   if(win&&!done.includes(lv)){done.push(lv);try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}}
   btn.textContent=win&&lv<119?'KEYINGI':'QAYTA BOSHLASH';btn.hidden=false}
 function loop(now){
   if(!on)return;
-  if(paused){last=now;requestAnimationFrame(loop);return}
+  if(paused){rev(false);last=now;requestAnimationFrame(loop);return}
   const dt=Math.min((now-last)/1000,.05);last=now;
-  if(cd>0){cd-=dt;draw();info.textContent='Tayyorlaning!';const n=Math.ceil(cd);if(n>0){g.textAlign='center';g.textBaseline='middle';g.font='900 170px system-ui';g.lineWidth=12;g.strokeStyle='#111';g.fillStyle='#ffd000';g.strokeText(n,W0/2,180);g.fillText(n,W0/2,180);g.textBaseline='alphabetic'}requestAnimationFrame(loop);return}
+  if(cd>0){const b=Math.ceil(cd);cd-=dt;if(Math.ceil(cd)!==b)tone(Math.ceil(cd)?600:1200,.18);draw();info.textContent='Tayyorlaning!';const n=Math.ceil(cd);if(n>0){g.textAlign='center';g.textBaseline='middle';g.font='900 170px system-ui';g.lineWidth=12;g.strokeStyle='#111';g.fillStyle='#ffd000';g.strokeText(n,W0/2,180);g.fillText(n,W0/2,180);g.textBaseline='alphabetic'}requestAnimationFrame(loop);return}
   time-=dt;
   const max=back?(v>1?0:-7):gas?CARS[bank.sel].top:0,old=dist;
   v+=(max-v)*Math.min(dt*(back?3.5:gas?.9:.7),1);if(!gas&&!back&&Math.abs(v)<.8)v=0;
@@ -274,7 +279,7 @@ function loop(now){
   if(type===8&&v*5>lim)hold+=dt;
   if(type===9&&px>-.3)hold+=dt;
   prog=type===3?got/need:type===5||type===8?hold/need:dist/(type===2?P:G);
-  draw();hud();
+  rev(true);draw();hud();
   if(type===5||type===8)info.innerHTML='Vaqt: '+Math.max(time,0).toFixed(1)+' s | '+hold.toFixed(1)+' / '+need+' s';
   if(type===9)info.innerHTML+=' | Xato: '+hold.toFixed(1)+' / '+need.toFixed(1)+' s';
   const red=(T-time)%8>4.5;
@@ -296,7 +301,7 @@ function loop(now){
 }
 function fit(){const c=$('c');if(!c.clientHeight)return;const r=c.clientWidth/c.clientHeight;W0=Math.max(440,360*r);const H=W0/r;lift=r<1?200*W0/c.clientWidth:0;oy=H-360-lift;c.width=c.clientWidth*2;c.height=c.clientHeight*2;const k=c.width/W0;g.setTransform(k,0,0,k,0,oy*k);draw()}
 addEventListener('resize',fit);
-btn.onclick=()=>{if(on)return;$('st').classList.remove('over');if(btn.textContent!=='START'){setup(passed&&lv<119?lv+1:lv);passed=false}on=true;cd=3;btn.hidden=true;last=performance.now();requestAnimationFrame(loop)};
+btn.onclick=()=>{if(on)return;audio();$('st').classList.remove('over');if(btn.textContent!=='START'){setup(passed&&lv<119?lv+1:lv);passed=false}on=true;cd=3;btn.hidden=true;last=performance.now();requestAnimationFrame(loop)};
 $('mn').onclick=menu;
 $('pz').onclick=()=>{if(!on)return;paused=!paused;gas=back=false;$('pz').textContent=paused?'▶ Davom etish':'⏸ Pauza'};
 $('hm').onclick=menu;
