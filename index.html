@@ -31,7 +31,7 @@ canvas{width:100%;height:100%;display:block}
 #grid button{padding:10px 2px;border:0;border-radius:8px;background:#24344d;color:#fff;font:700 13px system-ui}
 #grid button.ok{background:#1f7a45}
 #mn{position:absolute;left:12px;top:40px;padding:6px 10px;border:0;border-radius:8px;background:#0008;color:#fff;font:700 13px system-ui}
-#ch,#gr{padding:10px 16px;border:0;border-radius:8px;background:#ffd000;color:#222;font:800 14px system-ui}
+#ch,#gr,#sh{padding:10px 16px;border:0;border-radius:8px;background:#ffd000;color:#222;font:800 14px system-ui}
 .cn{display:inline-block;width:1.25em;height:1.25em;line-height:1.25em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6b0,#ffcc00 55%,#b07800);box-shadow:0 0 0 2px #e0a100,0 2px 4px #0008;color:#8a5a00;font:900 .95em/1.25em system-ui;text-align:center;vertical-align:middle}
 #grid button img{width:100%;display:block}
 #grid button:disabled{opacity:.4}
@@ -45,7 +45,7 @@ canvas{width:100%;height:100%;display:block}
 #mt{background:#000a;border-bottom:4px solid #ffb300;border-radius:12px;padding:12px;font-style:italic}
 #grid button{background:linear-gradient(#3b5075,#1a2539);border:2px solid #7f9cc9;border-radius:14px;box-shadow:0 4px 0 #000a;min-height:66px}
 #grid button.ok{background:linear-gradient(#35b56a,#146038);border-color:#9fffc4}
-#ch,#gr{background:linear-gradient(#ffe259,#ff9d00);box-shadow:0 4px 0 #8a5200;font-style:italic}
+#ch,#gr,#sh{background:linear-gradient(#ffe259,#ff9d00);box-shadow:0 4px 0 #8a5200;font-style:italic}
 #win[hidden],#cl[hidden]{display:none}
 #w,.pd{z-index:3}
 #w{border-radius:50%;filter:drop-shadow(0 6px 5px #000c)}
@@ -60,7 +60,7 @@ canvas{width:100%;height:100%;display:block}
 <body>
 <div id="st"><canvas id="c" width="640" height="360"></canvas>
 <div id="info">1000 metrni 1 daqiqada bosib o‘ting. Katta pedal — oldinga, kichigi — orqaga.</div>
-<button id="go">START</button><button id="hm" aria-label="Uyga qaytish"><svg viewBox="0 0 24 24" width="34" height="34" fill="#222"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></button><button id="bk" class="pd" aria-label="Orqaga"><span>ORQA</span></button><button id="gas" class="pd" aria-label="Gaz"><span>GAZ</span></button><svg id="sp" viewBox="-50 -50 100 100"><circle r="48" fill="#10141bdd" stroke="#cfd4da" stroke-width="3"/><g stroke="#fff" stroke-width="2"><path d="M0-44V-37" transform="rotate(-135.0)"/><path d="M0-44V-37" transform="rotate(-101.25)"/><path d="M0-44V-37" transform="rotate(-67.5)"/><path d="M0-44V-37" transform="rotate(-33.75)"/><path d="M0-44V-37" transform="rotate(0.0)"/><path d="M0-44V-37" transform="rotate(33.75)"/><path d="M0-44V-37" transform="rotate(67.5)"/><path d="M0-44V-37" transform="rotate(101.25)"/><path d="M0-44V-37" transform="rotate(135.0)"/></g><path id="nd" d="M0 8V-36" stroke="#ff3b30" stroke-width="3" transform="rotate(-135)"/><circle r="4" fill="#fff"/><text id="km" y="24" text-anchor="middle" fill="#fff" font-size="15">0</text><text y="35" text-anchor="middle" fill="#9fb3c8" font-size="8">km/soat</text></svg><div id="win" hidden><b>🥳🎉</b><span>Marraga yetdingiz!</span></div><button id="pz">⏸ Pauza</button><button id="cm">📷 Ichkaridan ⇄</button><button id="mn">☰ Menyu</button><div id="menu"><h3 id="mt">120 ta chellenj</h3><p><button id="ch">🏁 Chellenjlar</button> <button id="gr">🚘 Garaj</button></p><div id="cl" hidden></div><div id="grid"></div></div><button id="ro">⟳ Yotqizish</button>
+<button id="go">START</button><button id="hm" aria-label="Uyga qaytish"><svg viewBox="0 0 24 24" width="34" height="34" fill="#222"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></button><button id="bk" class="pd" aria-label="Orqaga"><span>ORQA</span></button><button id="gas" class="pd" aria-label="Gaz"><span>GAZ</span></button><svg id="sp" viewBox="-50 -50 100 100"><circle r="48" fill="#10141bdd" stroke="#cfd4da" stroke-width="3"/><g stroke="#fff" stroke-width="2"><path d="M0-44V-37" transform="rotate(-135.0)"/><path d="M0-44V-37" transform="rotate(-101.25)"/><path d="M0-44V-37" transform="rotate(-67.5)"/><path d="M0-44V-37" transform="rotate(-33.75)"/><path d="M0-44V-37" transform="rotate(0.0)"/><path d="M0-44V-37" transform="rotate(33.75)"/><path d="M0-44V-37" transform="rotate(67.5)"/><path d="M0-44V-37" transform="rotate(101.25)"/><path d="M0-44V-37" transform="rotate(135.0)"/></g><path id="nd" d="M0 8V-36" stroke="#ff3b30" stroke-width="3" transform="rotate(-135)"/><circle r="4" fill="#fff"/><text id="km" y="24" text-anchor="middle" fill="#fff" font-size="15">0</text><text y="35" text-anchor="middle" fill="#9fb3c8" font-size="8">km/soat</text></svg><div id="win" hidden><b>🥳🎉</b><span>Marraga yetdingiz!</span></div><button id="pz">⏸ Pauza</button><button id="cm">📷 Ichkaridan ⇄</button><button id="mn">☰ Menyu</button><div id="menu"><h3 id="mt">120 ta chellenj</h3><p><button id="ch">🏁 Chellenjlar</button> <button id="gr">🚘 Garaj</button> <button id="sh" onclick="location.href='shahar.html'">🚕 Shahar</button></p><div id="cl" hidden></div><div id="grid"></div></div><button id="ro">⟳ Yotqizish</button>
 <svg id="w" viewBox="-50 -50 100 100" aria-label="Rul"><g id="wg" fill="none" stroke="#1b1b1f" stroke-width="10"><circle r="42"/><path d="M-40 0H40M0 0V40" stroke-width="8"/><circle r="11" fill="#1558d6" stroke="none"/><path d="M0-47V-37" stroke="#ffd000" stroke-width="6"/></g></svg></div>
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script>
@@ -301,7 +301,7 @@ function loop(now){
 }
 function fit(){const c=$('c');if(!c.clientHeight)return;const r=c.clientWidth/c.clientHeight;W0=Math.max(440,360*r);const H=W0/r;lift=r<1?200*W0/c.clientWidth:0;oy=H-360-lift;c.width=c.clientWidth*2;c.height=c.clientHeight*2;const k=c.width/W0;g.setTransform(k,0,0,k,0,oy*k);draw()}
 addEventListener('resize',fit);
-btn.onclick=()=>{if(on)return;audio();$('st').classList.remove('over');if(btn.textContent!=='START'){setup(passed&&lv<119?lv+1:lv);passed=false}on=true;cd=3;btn.hidden=true;last=performance.now();requestAnimationFrame(loop)};
+btn.onclick=()=>{if(on)return;try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}audio();$('st').classList.remove('over');if(btn.textContent!=='START'){setup(passed&&lv<119?lv+1:lv);passed=false}on=true;cd=3;btn.hidden=true;last=performance.now();requestAnimationFrame(loop)};
 $('mn').onclick=menu;
 $('pz').onclick=()=>{if(!on)return;paused=!paused;gas=back=false;$('pz').textContent=paused?'▶ Davom etish':'⏸ Pauza'};
 $('hm').onclick=menu;
